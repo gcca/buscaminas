@@ -45,13 +45,16 @@ struct Layout {
   }
 };
 
+constexpr int kHeader = 52;
+constexpr int kMargin = 4;
+
 Layout FitBoard(const Settings &settings, int width, int height) {
-  float available_width = std::max(1, width - 32);
-  float available_height = std::max(1, height - 80);
+  float available_width = std::max(1, width - 2 * kMargin);
+  float available_height = std::max(1, height - kHeader - kMargin);
   float cell = std::min(available_width / settings.cols,
                         available_height / settings.rows);
   return {(width - settings.cols * cell) / 2.0f,
-          16 + (available_height - settings.rows * cell) / 2.0f, cell};
+          kHeader + (available_height - settings.rows * cell) / 2.0f, cell};
 }
 
 Color CellColor(char value) {
@@ -168,10 +171,8 @@ int main(int argc, char **argv) {
     BeginDrawing();
     ClearBackground(Color{35, 38, 44, 255});
     DrawBoard(*dump, settings, layout, row, col);
-    DrawText("Click / X: open   Arrows / HJKL: move", 16,
-             GetScreenHeight() - 48, 16, RAYWHITE);
-    DrawText("R: restart   S: shuffle   Q / Esc: quit", 16,
-             GetScreenHeight() - 26, 16, RAYWHITE);
+    DrawText("Click / X: open   Arrows / HJKL: move", 16, 8, 16, RAYWHITE);
+    DrawText("R: restart   S: shuffle   Q / Esc: quit", 16, 30, 16, RAYWHITE);
     EndDrawing();
   }
   CloseWindow();

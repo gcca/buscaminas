@@ -4,8 +4,7 @@ struct ContentView: View {
   let game: Game
 
   var body: some View {
-    VStack(spacing: 8) {
-      BoardView(game: game)
+    VStack(spacing: 4) {
       VStack(spacing: 4) {
         HStack {
           Button("Restart") { game.restart() }
@@ -27,6 +26,8 @@ struct ContentView: View {
       .font(.footnote)
       .lineLimit(1)
       .minimumScaleFactor(0.5)
+      BoardView(game: game)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     .padding(4)
   }
